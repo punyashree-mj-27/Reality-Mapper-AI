@@ -7,7 +7,8 @@ from sqlalchemy.orm import Session
 from .database import get_db
 from .models import User
 
-SECRET_KEY = "CHANGE_THIS_SECRET_BEFORE_DEPLOYMENT_9f2a7c"
+import os
+SECRET_KEY = os.getenv("SECRET_KEY", "local-development-secret-change-before-deployment")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_MINUTES = 60 * 24
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
